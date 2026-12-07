@@ -70,7 +70,7 @@
         <a href="https://github.com/WendellZ524">github.com/WendellZ524</a>
         <a href="https://wendellz524.github.io/Resume/">wendellz524.github.io/Resume/</a>
       </address>
-      <p class="summary">现于博世机器人中心从事机器人训练数据与手部重建评测。此前在博世无锡将实采道路重建为可编辑的 3DGS 场景，在 UE5 / CARLA 中复现自动紧急制动（AEB）工况，并用生成模型补充稀缺样本。</p>
+      <p class="summary">现于博世机器人中心从事训练数据与手部重建评测。曾将 3DGS 道路重建接入 CARLA 闭环仿真，用 FLUX-fill 补充稀有交通标志样本，并开展 NVIDIA Cosmos 世界模型训练与推理。</p>
     </header>
     <section aria-labelledby="experience">
       <h2 id="experience">工作经历</h2>
@@ -84,10 +84,11 @@
       <article>
         <div class="position"><h3>博世创新与软件开发（无锡）｜视频感知工程师</h3><span class="date">2024.09 – 2026.06</span></div>
         <ul>
-          <li><strong>三维重建与闭环仿真。</strong>将试验场 3DGS 重建结果对齐 UE5 坐标系，改造 CARLA 仿真引擎以重复执行 AEB 轨迹。设计 Simlingo 视觉语言动作模型与 3DGS 渲染器的联合仿真流程，以 Ray 调度多节点 Carla-RL 策略训练实验。</li>
+          <li><strong>AIGC 数据生成。</strong>在早期合成数据工作中搭建 FLUX-fill 前视图增强流程，将常见的限速 80 标志定向改为稀缺的限速 110 标志，补充长尾训练样本。接入 Nunchaku SVD 量化，在单张 RTX 4090 上运行生成模型。</li>
+          <li><strong>三维重建与闭环仿真。</strong>将试验场 3DGS 重建对齐 UE5，改造 CARLA 以重复执行自动紧急制动（AEB）轨迹。设计 Simlingo 与 3DGS 渲染器的联合仿真流程，用 Ray 调度多节点 Carla-RL 策略训练实验。</li>
           <li><strong>Real-Sim-Real 数据生成。</strong>按试验场轨迹生成约 1,000 段 AEB 仿真数据。以场地租金和日采集量估算，单段采集成本较实车方案降低逾 99%。截至 2025 年 10 月，所在团队累计向多个量产项目交付约 20 万帧合成数据。</li>
           <li><strong>传感器成像。</strong>针对 4K、120° 水平视场的鱼眼相机，用棋盘格和 OpenCV 检查畸变映射、裁切与焦距。将 LiDAR 点按相机内参重投影并按深度着色，核查图像与点云的几何对齐。</li>
-          <li><strong>混合渲染与 AIGC。</strong>将海外交通标志资产嵌入实采道路的 3DGS 底图，用 Harmonizer 匹配光照与颜色。用 FLUX-fill 将 80 限速牌定向改为 110，补充稀有样本。集成 Nunchaku SVD 量化，在单张 RTX 4090 上运行生成模型。</li>
+          <li><strong>跨域混合渲染。</strong>将海外交通标志资产嵌入国内道路的 3DGS 底图，用 Harmonizer 匹配光照与颜色，生成出海项目所需的感知样本。</li>
         </ul>
       </article>
       <article>
@@ -103,8 +104,9 @@
       </article>
     </section>
     <section aria-labelledby="projects">
-      <h2 id="projects">机器人仿真项目</h2>
+      <h2 id="projects">生成模型与机器人仿真项目</h2>
       <ul>
+        <li><strong>早期生成模型研究。</strong>硕士毕业设计用 GAN 做特征层域适应。在 Stable Diffusion 发布初期，以 nuScenes 道路数据做 LoRA 微调，探索驾驶场景图像生成。</li>
         <li><strong>Isaac Sim 打印仿真原型。</strong>实现沉积单元的创建和位姿更新测试，设计喷嘴位姿接口。通过 ROS 2 以 20 Hz 回放 G-code，沿订阅执行器、位姿队列与仿真帧循环排查场景更新。</li>
      </ul>
     </section>

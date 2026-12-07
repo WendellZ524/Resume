@@ -18,7 +18,7 @@
 <main id="main">
 <section class="hero wrap">
 <div class="intro"><p class="eyebrow">仿真研发 / 具身智能</p><h1 lang="en">Xiaofeng<br><span>Zhang</span></h1>
-<p class="lead">用实采道路重建可重复测试的场景，<br class="wide">用相机、轨迹和三维真值核对仿真结果。</p>
+<p class="lead">从实采道路重建闭环仿真场景，用 FLUX 生成长尾训练样本，并开展 Cosmos 模型训练与推理。</p>
 <div class="actions"><a class="primary" href="#projects">查看工程项目 <span>↓</span></a><a class="subtle" href="resume.html">阅读简历 ↗</a></div></div>
 <figure class="scene"><div class="scene-head"><span>SCENE VIEWER</span><span aria-hidden="true">X / Y / Z</span></div>
 <canvas id="scene" width="800" height="500" role="img" aria-label="合成道路点云示意图，展示车辆、道路标线和路侧建筑">城市道路点云示意</canvas>
@@ -27,6 +27,7 @@
 <section class="wrap archive" id="projects"><div class="section-head"><div><p class="eyebrow">PROJECT ARCHIVE</p><h2>工程项目</h2></div><a href="projects.html">查看全部详情 ↗</a></div>
 <div class="project-tools" id="filters" role="group" aria-label="按领域筛选项目" hidden></div>
 <div class="rows">
+<a class="project" data-category="仿真与生成" href="projects.html#aigc"><div class="topic">仿真与生成</div><div><h3>从生成模型研究到感知训练数据</h3><p>从硕士课题的 GAN 特征域适应，到用 nuScenes 微调 Stable Diffusion、用 FLUX-fill 编辑长尾样本，以及 Cosmos 训练与推理。</p></div><span class="tech">GAN / LoRA / FLUX / Cosmos</span><span class="arr" aria-hidden="true">↗</span></a>
 <a class="project" data-category="仿真与生成" href="projects.html#aeb"><div class="topic">仿真与生成</div><div><h3>3DGS 闭环仿真与场景增强</h3><p>把实采 AEB 测试场重建到 CARLA，复现轨迹，并用混合渲染与 FLUX-fill 补齐长尾样本。</p></div><span class="tech">3DGS / UE5 / Simlingo</span><span class="arr" aria-hidden="true">↗</span></a>
 <a class="project" data-category="仿真与生成" href="projects.html#sensors"><div class="topic">仿真与生成</div><div><h3>鱼眼成像与跨传感器几何校验</h3><p>从棋盘格映射到 LiDAR 点云投影到图像，核查 4K 鱼眼相机的裁切、焦距与标注。</p></div><span class="tech">OpenCV / LiDAR</span><span class="arr" aria-hidden="true">↗</span></a>
 <a class="project" data-category="仿真与生成" href="projects.html#isaac"><div class="topic">仿真与生成</div><div><h3>机器人打印仿真原型</h3><p>把 G-code 发布、消息队列和喷嘴位姿更新拆开，逐段查找场景没有响应的原因。</p></div><span class="tech">Isaac Sim / ROS 2</span><span class="arr" aria-hidden="true">↗</span></a>

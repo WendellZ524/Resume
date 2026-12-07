@@ -5,7 +5,8 @@ wendellz524@gmail.com · (+86) 15392924328
 
 ## Skills
 
-- **Algorithms & Models**: 3DGS, Diffusion Models (FLUX-fill, WAN2.1), VLA (Simlingo), Reinforcement Learning, BEVFusion, PersFormer, LaMa
+- **Generative AI**: Targeted perception-data generation with FLUX-fill, quantized inference with Nunchaku, and NVIDIA Cosmos model training and inference.
+- **Algorithms & Models**: 3DGS, WAN2.1, VLA (Simlingo), Reinforcement Learning, BEVFusion, PersFormer, LaMa
 - **Simulation & Infra**: Unreal Engine 5, Carla, Carla-RL, Ray, Nunchaku (SVD Quant), Docker, Ceph (DFS), Ansible, Prometheus, Grafana
 - **Programming**: Python, C++, PyTorch
 
@@ -28,11 +29,11 @@ wendellz524@gmail.com · (+86) 15392924328
 - **AEB Closed-Loop Reconstruction**: Aligned 3DGS reconstructions to UE5 coordinate frames and re-engineered the Carla simulation engine, enabling deterministic end-to-end AEB evaluation without physical track dependency.
 - **Edge-Case Data Generation**: Physical AEB test track rental costs ¥20,000/day with ~20 clips collectible per day due to setup, collision, and reset overhead. Delivered equivalent simulation data T+1 with unlimited volume and full trajectory compliance, reducing data acquisition cost by **>99%** (~1,000 clips generated).
 
-**Cross-Domain Data Synthesis & Generative Augmentation**
+**AIGC for Perception Training Data**
 - **Traffic Sign Domain Transfer**: Engineered a pipeline embedding UE5 photorealistic traffic sign assets into 3DGS-reconstructed domestic road scenes, generating geographically diverse perception datasets.
 - **Image Harmonization**: Applied the Harmonizer framework for lighting-consistent compositing, achieving pixel-level color and luminance coherence between inserted assets and background scenes.
 - **Lane-Line Inpainting at Scale**: Deployed LaMa to systematically erase false-positive lane predictions in complex rural scenarios, producing **83+ hrs (10,000 clips)** of clean ground-truth data for model fine-tuning.
-- **Long-Tail Augmentation via FLUX-fill**: Built a fully automated retouching pipeline using FLUX-fill to directionally over-sample rare traffic sign categories, reducing class imbalance without manual collection.
+- **Early generative data work**: Built an automated FLUX-fill pipeline to target underrepresented traffic signs in front-camera images. For example, edited an 80 km/h sign into a 110 km/h sign while retaining the surrounding road scene.
 - **Inference Optimization**: Integrated Nunchaku SVD quantization to compress large generative models to run on a single RTX 4090, significantly reducing the cost of generative data synthesis.
 
 ---
@@ -71,6 +72,8 @@ wendellz524@gmail.com · (+86) 15392924328
 ---
 
 ## Selected Projects
+
+- **Early generative modeling**: Used a GAN for feature-level domain adaptation in my master’s thesis. In a later experiment during the early days of Stable Diffusion, used LoRA to fine-tune the model on nuScenes driving data.
 
 - **Source-Free Semi-Supervised Domain Adaptation (2022)**: Adapted a GTA5-pretrained DeepLabV3 segmentation model to the Cityscapes domain using pseudo-labels derived from semantic-kitti, without access to source-domain data during adaptation.
 - **Feature-Based Indoor Localization (2020)**: Constructed a multi-scale VGG feature index for image-retrieval-based localization; integrated OANet for robust homography estimation to recover 6-DoF query pose.
