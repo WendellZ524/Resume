@@ -1,19 +1,47 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Markdown to HTML Resume</title>
-    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/5.11.2/css/all.css">
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080f14">
+<meta name="description" content="Xiaofeng Zhang 的工程作品集。自动驾驶闭环仿真、场景重建、机器人训练数据与评测。">
+<title>Xiaofeng Zhang · 仿真与具身智能</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="scene.js"></script>
 </head>
 <body>
-    <div class="container">
-        <h1>Resume</h1>
-        <div id="html-output"></div>
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
-    <script src="script.js"></script>
-</body>
-</html>
+<a class="skip" href="#main">跳至正文</a>
+<header class="mast"><div class="wrap topbar">
+<a class="wordmark" href="index.html"><b aria-hidden="true">XZ</b> Xiaofeng Zhang</a>
+<nav aria-label="主导航"><a href="#projects">项目</a><a href="#experience">经历</a><a class="nav-cv" href="resume.html">岗位简历 ↗</a></nav>
+</div></header>
+<main id="main">
+<section class="hero wrap">
+<div class="intro"><p class="eyebrow">仿真研发 / 具身智能</p><h1 lang="en">Xiaofeng<br><span>Zhang</span></h1>
+<p class="lead">用实采道路重建可重复测试的场景，<br class="wide">用相机、轨迹和三维真值核对仿真结果。</p>
+<div class="actions"><a class="primary" href="#projects">查看工程项目 <span>↓</span></a><a class="subtle" href="resume.html">阅读简历 ↗</a></div></div>
+<figure class="scene"><div class="scene-head"><span>SCENE VIEWER</span><span aria-hidden="true">X / Y / Z</span></div>
+<canvas id="scene" width="800" height="500" role="img" aria-label="合成道路点云示意图，展示车辆、道路标线和路侧建筑">城市道路点云示意</canvas>
+<figcaption><span>道路点云 · 程序示意</span><div class="view-controls" hidden><button type="button" id="view" aria-label="旋转道路视角">旋转视角 ↻</button><button id="depth" type="button" aria-pressed="false">深度着色</button></div></figcaption></figure>
+</section>
+<section class="wrap archive" id="projects"><div class="section-head"><div><p class="eyebrow">PROJECT ARCHIVE</p><h2>工程项目</h2></div><a href="projects.html">查看全部详情 ↗</a></div>
+<div class="project-tools" id="filters" role="group" aria-label="按领域筛选项目" hidden></div>
+<div class="rows">
+<a class="project" data-category="仿真与生成" href="projects.html#aeb"><div class="topic">仿真与生成</div><div><h3>3DGS 闭环仿真与场景增强</h3><p>把实采 AEB 测试场重建到 CARLA，复现轨迹，并用混合渲染与 FLUX-fill 补齐长尾样本。</p></div><span class="tech">3DGS / UE5 / Simlingo</span><span class="arr" aria-hidden="true">↗</span></a>
+<a class="project" data-category="仿真与生成" href="projects.html#sensors"><div class="topic">仿真与生成</div><div><h3>鱼眼成像与跨传感器几何校验</h3><p>从棋盘格映射到 LiDAR 点云投影到图像，核查 4K 鱼眼相机的裁切、焦距与标注。</p></div><span class="tech">OpenCV / LiDAR</span><span class="arr" aria-hidden="true">↗</span></a>
+<a class="project" data-category="仿真与生成" href="projects.html#isaac"><div class="topic">仿真与生成</div><div><h3>机器人打印仿真原型</h3><p>把 G-code 发布、消息队列和喷嘴位姿更新拆开，逐段查找场景没有响应的原因。</p></div><span class="tech">Isaac Sim / ROS 2</span><span class="arr" aria-hidden="true">↗</span></a>
+<a class="project" data-category="机器人数据" href="projects.html#hands"><div class="topic">机器人数据</div><div><h3>手部重建回放与误差评测</h3><p>在同一时间轴上查看两组模型预测、关节真值和腕点误差，从峰值回到原始画面。</p></div><span class="tech">EgoDex / Rerun</span><span class="arr" aria-hidden="true">↗</span></a>
+<a class="project" data-category="机器人数据" href="projects.html#broc"><div class="topic">机器人数据</div><div><h3>工业机器人训练数据平台</h3><p>把多设备采集、可恢复入库、样包溯源和训练读取连成可核查的交付流程。</p></div><span class="tech">Go / MCAP / LeRobot</span><span class="arr" aria-hidden="true">↗</span></a>
+<a class="project" data-category="仿真与生成" href="projects.html#world-model"><div class="topic">仿真与生成</div><div><h3>多任务世界模型方案</h3><p>研究如何让轨迹规划、场景渲染和碰撞表示描述同一时刻的驾驶场景。</p></div><span class="tech">Flow Matching / 4D</span><span class="arr" aria-hidden="true">↗</span></a>
+<a class="project" data-category="感知与系统" href="projects.html#perception"><div class="topic">感知与系统</div><div><h3>三维车道线感知与样本质检</h3><p>比较两种 LiDAR 先验，并结合困难帧挖掘和语义检查改进训练样本。</p></div><span class="tech">PersFormer / BEVFusion</span><span class="arr" aria-hidden="true">↗</span></a>
+<a class="project" data-category="感知与系统" href="projects.html#infra"><div class="topic">感知与系统</div><div><h3>视觉训练集群与分布式存储</h3><p>从裸机部署 GPU 集群，为并发训练配置镜像、随机读取存储和运行监控。</p></div><span class="tech">Docker / Ceph</span><span class="arr" aria-hidden="true">↗</span></a>
+<a class="project" data-category="仿真与生成" href="projects.html#twin"><div class="topic">仿真与生成</div><div><h3>车联网数字孪生</h3><p>以中间件连接实车遥测、交通流和驾驶模拟器，在 VR 中复现道路交互。</p></div><span class="tech">Unity / SUMO / LGSVL</span><span class="arr" aria-hidden="true">↗</span></a>
+<a class="project" data-category="感知与系统" href="projects.html#research"><div class="topic">感知与系统</div><div><h3>域适应与室内视觉定位</h3><p>两个研究项目分别探索无源数据的语义分割迁移，以及基于图像检索的相机定位。</p></div><span class="tech">DeepLabV3 / OANet</span><span class="arr" aria-hidden="true">↗</span></a>
+<a class="project" data-category="仿真与生成" href="projects.html#training"><div class="topic">仿真与生成</div><div><h3>3DGS 自动驾驶仿真课程设计</h3><p>从高斯场景表示和评估指标讲到动态道路重建，面向初次接触重建的技术听众。</p></div><span class="tech">3DGS / 技术传播</span><span class="arr" aria-hidden="true">↗</span></a>
+<a class="project" data-category="公开代码" href="projects.html#open-source"><div class="topic">公开代码</div><div><h3>开源工具与研究仓库</h3><p>浏览 Atlas 文件工作台、LeRobot 数据集目录、Kinect 实时检测与航空数据可视化等项目。</p></div><span class="tech">GitHub / 项目索引</span><span class="arr" aria-hidden="true">↗</span></a>
+</div></section>
+<section class="wrap history" id="experience"><div class="section-head"><div><p class="eyebrow">EXPERIENCE</p><h2>工作经历</h2></div></div>
+<dl><div><dt>2024.09 — 至今</dt><dd><strong>Bosch Innovation and Software Development (Wuxi)</strong><span>视频感知工程师 · 自动驾驶仿真与合成数据</span></dd></div>
+<div><dt>2022.02 — 2024.09</dt><dd><strong>Bosch Corporate Research · RIX</strong><span>研究科学家 · 三维感知与训练基础设施</span></dd></div>
+<div><dt>2019 — 2021</dt><dd><strong>University of California, Riverside · CE-CERT</strong><span>研究助理 · 车联网数字孪生与 VR 渲染</span></dd></div></dl></section>
+</main><footer class="wrap foot"><span>Xiaofeng Zhang</span><a href="english.html" lang="en">English résumé</a><a href="mailto:wendellz524@gmail.com">wendellz524@gmail.com</a><a href="https://github.com/WendellZ524">GitHub ↗</a></footer></body></html>

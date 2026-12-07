@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Xiaofeng Zhang 的具身智能仿真研发简历，涵盖三维场景重建、闭环仿真、传感器成像与机器人评测。">
+  <title>Xiaofeng Zhang｜具身智能仿真研发简历</title>
+  <style>
+    :root { color-scheme: light; --ink: #17262b; --muted: #465b61; --accent: #00695f; --rule: #c9d5d3; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: #e7edeb; font: 15px/1.64 "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; }
+    a { color: var(--accent); text-underline-offset: .2em; overflow-wrap: anywhere; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    nav, main { max-width: 880px; margin-inline: auto; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 4px; }
+    nav a, button { font: inherit; color: var(--ink); }
+    button { padding: 5px 13px; border: 1px solid #899e99; border-radius: 5px; background: white; cursor: pointer; }
+    main { padding: 42px 54px; background: white; margin-bottom: 3rem; border-top: 5px solid var(--accent); }
+    h1, h2, h3, p, ul { margin: 0; }
+    h1 { font-size: 39px; line-height: 1.12; letter-spacing: -.035em; }
+    .role { margin: 7px 0; color: var(--accent); font-size: 21px; font-weight: 650; }
+    address { display: flex; flex-wrap: wrap; gap: 2px 18px; font-style: normal; font-size: .92em; }
+    .summary { margin-top: 14px; }
+    section { margin-top: 21px; }
+    h2 { font-size: 18px; padding-bottom: .22em; border-bottom: 1px solid var(--rule); color: var(--accent); }
+    article { margin-top: 11px; }
+    .position { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0 10px; }
+    h3 { font-size: 1.03em; }
+    .date { color: var(--muted); font-size: .88em; font-variant-numeric: tabular-nums; }
+    ul { margin-top: 4px; padding-left: 1.25em; }
+    li { margin-top: 3px; padding-left: .13em; }
+    li::marker { color: var(--accent); }
+    .education { display: grid; gap: 2px; padding-top: 6px; }
+    @media (max-width: 680px) {
+      body { background: white; font-size: 15px; }
+      nav { padding: 10px 16px; }
+      main { padding: 26px 18px; }
+      h1 { font-size: 33px; }
+      .position { flex-direction: column; }
+    }
+    @page { size: A4; margin: 13mm 15mm; }
+    @media print {
+      body { background: white; font-size: 10pt; line-height: 1.45; }
+      nav { display: none; }
+      main { margin: 0; max-width: none; border: 0; padding: 0; }
+      a { color: inherit; text-decoration: none; }
+      h1 { font-size: 25pt; }
+      .role { font-size: 13.5pt; margin: 3pt 0; }
+      .summary { margin-top: 7pt; }
+      section { margin-top: 9pt; }
+      h2 { font-size: 12pt; }
+      article { margin-top: 5pt; }
+      ul { margin-top: 1pt; }
+      li { margin-top: 2pt; break-inside: avoid; }
+      .position { flex-direction: row; break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="简历操作">
+    <a href="index.html#projects">← 查看完整项目经历</a>
+    <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
+  </nav>
+  <main>
+    <header>
+      <h1 lang="en">Xiaofeng Zhang</h1>
+      <p class="role">具身智能仿真研发工程师</p>
+      <address>
+        <a href="mailto:wendellz524@gmail.com">wendellz524@gmail.com</a>
+        <a href="https://github.com/WendellZ524">github.com/WendellZ524</a>
+        <a href="https://wendellz524.github.io/Resume/">wendellz524.github.io/Resume/</a>
+      </address>
+      <p class="summary">在博世开发面向感知训练与闭环评测的仿真系统。将实采道路重建为可编辑的 3DGS 场景，在 UE5 / CARLA 中复现自动紧急制动（AEB）工况，并用生成模型补充稀缺样本。另有 Isaac Sim / ROS 2 仿真原型与机器人手部重建评测经验。</p>
+    </header>
+    <section aria-labelledby="experience">
+      <h2 id="experience">工作经历</h2>
+      <article>
+        <div class="position"><h3>博世创新与软件开发（无锡）｜视频感知工程师</h3><span class="date">2024.09 – 至今</span></div>
+        <ul>
+          <li><strong>三维重建与闭环仿真。</strong>将试验场 3DGS 重建结果对齐 UE5 坐标系，改造 CARLA 仿真引擎以重复执行 AEB 轨迹。设计 Simlingo 视觉语言动作模型与 3DGS 渲染器的联合仿真流程，以 Ray 调度多节点 Carla-RL 策略训练实验。</li>
+          <li><strong>Real-Sim-Real 数据生成。</strong>按试验场轨迹生成约 1,000 段 AEB 仿真数据。以场地租金和日采集量估算，单段采集成本较实车方案降低逾 99%。截至 2025 年 10 月，所在团队累计向多个量产项目交付约 20 万帧合成数据。</li>
+          <li><strong>传感器成像。</strong>针对 4K、120° 水平视场的鱼眼相机，用棋盘格和 OpenCV 检查畸变映射、裁切与焦距。将 LiDAR 点按相机内参重投影并按深度着色，核查图像与点云的几何对齐。</li>
+          <li><strong>混合渲染与 AIGC。</strong>将海外交通标志资产嵌入实采道路的 3DGS 底图，用 Harmonizer 匹配光照与颜色。用 FLUX-fill 将 80 限速牌定向改为 110，补充稀有样本。集成 Nunchaku SVD 量化，在单张 RTX 4090 上运行生成模型。</li>
+        </ul>
+      </article>
+      <article>
+        <div class="position"><h3>博世企业研究院（RIX）｜研究员</h3><span class="date">2022.02 – 2024.09</span></div>
+        <ul>
+          <li>融合 PersFormer 与 BEVFusion，将激光点云用于车道线几何先验和位置编码。高速单类车道线检测 F1 达 98%，城市十余类别场景召回率为 72%。用 CLIP-IQA 筛查图像质量，用 Grounded-SAM 核验标注。</li>
+          <li>从裸机搭建 GPU 训练集群、Docker 镜像仓库与 Ceph 文件系统，以 Ansible 配置计算节点，并用 Prometheus / Grafana 监控训练资源。</li>
+        </ul>
+      </article>
+      <article>
+        <div class="position"><h3>加州大学河滨分校 CE-CERT｜研究助理</h3><span class="date">2019 – 2021</span></div>
+        <ul><li>为 Toyota Infotech 搭建 Unity 网联车数字孪生，通过统一接口接入 SUMO、实车遥测与 LGSVL。优化 PBR 材质渲染，在 RTX 2080 上将 VR 场景稳定运行于 45 Hz。</li></ul>
+      </article>
+    </section>
+    <section aria-labelledby="projects">
+      <h2 id="projects">机器人仿真与评测项目</h2>
+      <ul>
+        <li><strong>Isaac Sim 打印仿真原型。</strong>实现沉积单元的创建和位姿更新测试，设计喷嘴位姿接口。通过 ROS 2 以 20 Hz 回放 G-code，沿订阅执行器、位姿队列与仿真帧循环排查场景更新。</li>
+        <li><strong>BROC 手部重建评测。</strong>用 Python / Rerun 对齐 EgoDex 一段 300 帧视频、FAH 与 EgoHand 双模型输出及三维真值。同步回放二维投影、三维骨架和腕点误差，用合成样例验证漏检分母、连续帧位移和重投影误差。</li>
+      </ul>
+    </section>
+    <section aria-labelledby="education">
+      <h2 id="education">教育背景</h2>
+      <div class="education">
+        <div class="position"><p><strong>墨尔本大学</strong>　信息技术硕士</p><span class="date">2021 – 2022</span></div>
+        <div class="position"><p><strong>武汉理工大学</strong>　电子与计算机工程学士</p><span class="date">2017 – 2021</span></div>
+        <div class="position"><p><strong>加州大学河滨分校</strong>　交换学习</p><span class="date">2019 – 2020</span></div>
+      </div>
+    </section>
+    <section aria-labelledby="skills">
+      <h2 id="skills">工程技能</h2>
+      <p>Python、C++、PyTorch、Git、Linux、Docker、Unreal Engine 5、CARLA、Isaac Sim、ROS 2、Ray。</p>
+    </section>
+  </main>
+</body>
+</html>

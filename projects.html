@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080f14">
+  <meta name="description" content="Xiaofeng Zhang 的工程项目详情，涵盖闭环仿真、机器人训练数据、手部三维评测与计算机视觉研究。">
+  <title>项目档案 · Xiaofeng Zhang</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<header class="mast"><div class="wrap topbar">
+  <a class="wordmark" href="index.html"><b aria-hidden="true">XZ</b> Xiaofeng Zhang</a>
+  <nav aria-label="主导航"><a aria-current="page" href="#main">项目</a><a href="index.html#experience">经历</a><a class="nav-cv" href="resume.html">岗位简历 ↗</a></nav>
+</div></header>
+<main id="main" class="wrap">
+  <header class="case-intro"><p class="eyebrow">PROJECT ARCHIVE</p><h1>项目档案</h1>
+    <p class="lead">从实采场景到闭环仿真，从机器人现场采集到训练样本。这里记录我负责的环节、遇到的问题，以及判断结果是否可信的方法。</p>
+  </header>
+  <div class="case-layout">
+    <aside class="case-index"><nav aria-label="项目索引">
+      <a href="#aeb">闭环仿真与场景增强</a>
+      <a href="#sensors">传感器与标注校验</a>
+      <a href="#isaac">机器人打印原型</a>
+      <a href="#hands">手部重建评测</a>
+      <a href="#broc">机器人训练数据平台</a>
+      <a href="#world-model">多任务世界模型</a>
+      <a href="#perception">三维车道线感知</a>
+      <a href="#infra">训练基础设施</a>
+      <a href="#twin">车联网数字孪生</a>
+      <a href="#research">视觉研究项目</a>
+      <a href="#training">仿真课程设计</a>
+      <a href="#open-source">公开代码与工具</a>
+    </nav></aside>
+    <div class="case-body">
+      <section id="aeb" class="case-study">
+        <p class="eyebrow">Bosch · 自动驾驶仿真与合成数据</p>
+        <h2>3DGS 闭环仿真与场景增强</h2>
+        <p>在实车测试场做一次自动紧急制动（AEB）实验，需要布置目标、复位车辆，再重跑轨迹。我把实采场地重建为三维高斯场景，对齐到 UE5 坐标系，并改造 CARLA 仿真链路，让同一条轨迹可以重复评测。</p>
+        <h3>闭环中的视觉反馈</h3>
+        <p>将 Simlingo 视觉语言动作模型接入 3DGS 渲染环境，为模型提供随车辆运动更新的相机观测。在 AEB 场景中，以 Carla-RL 组织强化学习实验，用 Ray 调度多节点训练，在对标 NCAP 的场景条件下验证策略收敛。</p>
+        <p>以场租约 2 万元/天、每天约可采集 20 个片段的实车流程为基线，仿真按指定轨迹次日交付，累计生成约 1,000 个片段。按该用例的采集成本口径，降幅超过 99%。</p>
+        <h3>同一生产链上的三类图像编辑</h3>
+        <ul>
+          <li><strong>海外交通标志。</strong>把 Fab 三维资产放入国内实采道路的 3DGS 底图，在 UE5 中合成海外标志。接入 Harmonizer 调整插入区域的色彩和亮度，使资产与现场光照一致。</li>
+          <li><strong>长尾限速类别。</strong>用 FLUX-fill 对前视图做定向重绘，例如保留道路背景，将常见的 80 限速牌改为较少见的 110 限速牌。引入 Nunchaku 的 SVD 量化，让生成模型在单张 RTX 4090 上运行。</li>
+          <li><strong>乡村道路误检。</strong>对复杂乡村道路中的车道线误检样本部署 LaMa 擦除流程，为模型微调提供清洗数据，覆盖 83 小时以上、约 1 万个片段。</li>
+        </ul>
+        <h3>从感知问题到交付样本</h3>
+        <p>我参与定义从真实问题单生成对照场景的流程，将场景重建、对象布置、相机成像和生成式编辑拆成可分别核查的步骤。交付脚本按片段、帧、相机视角关联标注和对象存储资源。截至 2025 年 10 月，所在团队向多个量产项目累计交付约 20 万帧合成训练数据。</p>
+      </section>
+      <section id="sensors" class="case-study">
+        <p class="eyebrow">Bosch · 相机成像与几何验证</p>
+        <h2>鱼眼成像与跨传感器几何校验</h2>
+        <p>目标相机的分辨率是 3840 × 2160，水平视场 120°。我用棋盘格对比自写映射与 OpenCV 鱼眼映射，分别检查加畸变和去畸变的方向。为给畸变后的边缘留出空间，试验了 126° 虚拟相机和 1.3 倍渲染目标，再回查裁切、缩放对最终焦距的影响。</p>
+        <p>在多相机图像上，把相机系中的 LiDAR 点按内参投影，过滤相机后方及画面外的点，再按深度着色检查对齐。检查遮挡标注时，按前后景计算覆盖区域的并集，并用目标轮廓复核二维框近似造成的偏差。远处小目标的投影框可能偏大，因此评估候选框匹配时同时考虑重叠度、距离和无有效匹配的情形。</p>
+        <h3>动态场景的采集时序</h3>
+        <p>全景捕获缺少速度缓冲时，我研究用相邻帧和相机位移做运动模糊后处理。对运动中的 Actor，逐步核对首次捕获、移动和再次捕获的事件顺序，确认导出的图像对应哪一帧世界状态。</p>
+      </section>
+      <section id="isaac" class="case-study">
+        <p class="eyebrow">2025 · Isaac Sim / ROS 2</p>
+        <h2>机器人打印仿真原型</h2>
+        <p>在 Isaac Sim 中将沉积单元的位置、朝向和尺度建模为数据类，编写对象创建与位姿更新测试，并为喷嘴设计独立的位置控制接口。ROS 2 发布端以 20 Hz 回放 G-code，让轨迹指令驱动场景更新。</p>
+        <p>排查“已有发布日志，喷嘴仍停在原地”时，我沿订阅执行器、位姿队列和仿真帧循环逐段检查，把消息接收和场景消费拆开。该原型验证的是指令到位姿的链路。</p>
+      </section>
+      <section id="hands" class="case-study">
+        <p class="eyebrow">BROC · 单序列原型与评测器</p>
+        <h2>手部重建回放与误差评测</h2>
+        <p>在 EgoDex 洗水果序列上，FAH 输出每手 21 点，EgoHand 在该样例提供右手 25 点。两者都输出腕点，因此我保留各自的骨架拓扑，以共同腕点比较位置。用 Python、NumPy 和 PyArrow 取出 30 fps 的 300 帧序列，将真值关节从世界系变换到相机系，再投影到视频。</p>
+        <p>通过 Rerun 把二维叠图、三维骨架和腕点误差曲线放在同一时间轴。二维位置接近时仍可能存在深度偏差，检查者可以从误差峰值返回对应帧，结合像素距离与毫米误差定位原因。遇到缺失预测时清空该帧骨架，避免上一帧残留。</p>
+        <h3>用能手算的样本验证评测器</h3>
+        <p>三帧双手样本中故意删除中间帧的右手，预期有效率为 2/3，且没有连续右手位移。再把二维参考点分别平移 3、4 像素，预期误差为 5 像素。其他检查包括 20 条骨段的长度变异、左右对称性及独立视角重投影误差的 P50、P75。这些用例检验统计口径和单位，模型精度另需在有真值的数据集上评估。</p>
+      </section>
+      <section id="broc" class="case-study">
+        <p class="eyebrow">BROC · 工业机器人训练数据</p>
+        <h2>从设备采集到可追溯的训练片段</h2>
+        <p>UMI 设备、第一人称相机和机器人遥操作产生的数据以不同方式回传。我与现场和训练使用方逐项定义采集人、设备、上传批次及任务之间的关系。一个可训练片段（episode）通过完整性校验并建立索引后才计入入库量，便于定位换班补传、重复上传和摄取失败。</p>
+        <h3>设备端、存储与后台任务</h3>
+        <p>选择 Go 编写现场 CLI，便于在不同架构的设备上分发，也能在等待磁盘和网络时推进其他传输。人工上传保存检查点，周期性扫描记录同步状态。视频和分片进入对象存储，PostgreSQL 登记片段索引。摄取、回放转换和交付由后台任务执行；耗时的回放转换使用持久任务记录和数据库锁，支持补投并抑制重复执行。</p>
+        <h3>跨格式的样包验收</h3>
+        <p>为 MCAP 与 LeRobot v3 起草双手观测的字段映射，约定每手 21 个三维关节、单位、顺序、参考相机、逐手有效状态和时间戳。设计往返测试时选取原视频中两段不相邻的片段，拼接后再转回，检查边界两侧的帧、双手动作区间和源片段身份。涉及未来帧的训练目标，在本段末尾设置掩码。</p>
+        <h3>现场规模与评审</h3>
+        <p>把六机位 1,000 小时采集换算为 6,000 小时输入视频，用实际触发重编码的比例比较匿名化方案的吞吐和成本。镜头中人员出现频率会改变该比例，评审按采集条件保留测算假设。</p>
+      </section>
+      <section id="world-model" class="case-study">
+        <p class="eyebrow">2026 · 发明报告已进入专利流程</p>
+        <h2>面向规划、渲染和碰撞的世界模型方案</h2>
+        <p>驾驶场景里，一辆切入车辆会同时改变相机观测、可行驶空间和未来轨迹。我设计了基于 Flow Matching 的多任务时空表示方案，使规划、渲染和碰撞可以对同一场景给出相互可核查的描述。</p>
+        <p>例如，若车辆未来轨迹穿过同一时刻的障碍物，即便画面逼真，规划与空间表示之间仍存在矛盾。当前成果是发明报告和核验思路，性能与多任务训练效果有待实验验证。</p>
+      </section>
+      <section id="perception" class="case-study">
+        <p class="eyebrow">Bosch Corporate Research · 2022–2024</p>
+        <h2>三维车道线感知与困难样本筛选</h2>
+        <p>融合 PersFormer 与 BEVFusion，以 LiDAR 点云提供几何先验和位置编码。消融实验中，前者改善锚点 L2 误差，后者有助于召回，因此最终结构保留两路信息。在内部数据集上，高速公路单类别任务取得 98% F1；覆盖道路边缘、虚实过渡、彩色双线等十余类的城市任务取得 72% 召回率。</p>
+        <p>为决定下一批标注什么，用感知哈希筛选视觉差异，再结合 IMU 运动特征寻找有标注价值的帧。对待入库数据，使用 CLIP-IQA 检查图像质量，以 Grounded-SAM 复核车道线标签的语义。</p>
+      </section>
+      <section id="infra" class="case-study">
+        <p class="eyebrow">Bosch Corporate Research · 训练基础设施</p>
+        <h2>视觉训练集群与数据读写性能</h2>
+        <p>从裸机搭建部门 GPU 训练集群和自托管 Docker 镜像仓库，通过 Ansible 管理节点配置。针对视觉训练并发随机读的负载设计 Ceph 分布式存储，用 Prometheus 和 Grafana 观察 GPU 占用、任务队列及存储状态。</p>
+        <h3>后续渲染与推理工具的分段计时</h3>
+        <p>在后续视觉工程中，对远程图像读取、预处理和网络前向分别计时，再调整批量大小。为轻客户端试做服务端渲染的 3DGS 浏览原型时，单次测试中 gsplat 渲染函数超过 100 FPS，而浏览器交互刷新仍有明显延迟。这个差异将排查范围缩小到传输和界面刷新环节。</p>
+      </section>
+      <section id="twin" class="case-study">
+        <p class="eyebrow">UC Riverside · CE-CERT · 2019–2021</p>
+        <h2>车联网数字孪生与 VR 渲染</h2>
+        <p>在 Toyota Infotech 相关研究中，用 Unity 搭建数字孪生，通过统一中间件桥接 SUMO 交通流、实车遥测和 LGSVL 自动驾驶模拟器，让虚拟交通环境与实车状态在同一演示中呈现。</p>
+        <p>在 VR 端分析渲染开销并优化 PBR 材质管线，使 RTX 2080 上的头显展示稳定在 45 Hz。</p>
+      </section>
+      <section id="research" class="case-study">
+        <p class="eyebrow">计算机视觉 · 研究项目</p>
+        <h2>语义分割域适应与室内视觉定位</h2>
+        <h3>2022 · 无源数据的半监督域适应</h3>
+        <p>从在 GTA5 上预训练的 DeepLabV3 出发，使用来自 SemanticKITTI 的伪标签，在适应阶段无法访问源域原始数据的条件下，将语义分割模型迁移到 Cityscapes。相关 GMIDA 代码仓库还记录了用生成模型估计源域分布的实验路线和实现进度。 <a href="https://github.com/WendellZ524/GMIDA">查看 GMIDA ↗</a></p>
+        <h3>2020 · 基于图像检索的室内定位</h3>
+        <p>为参考图像建立多尺度 VGG 特征索引，从查询图像检索候选视图，再接入 OANet 做稳健的单应性估计，用于恢复查询相机的六自由度位姿。</p>
+      </section>
+      <section id="training" class="case-study">
+        <p class="eyebrow">2026 · 技术课程设计</p>
+        <h2>3DGS 在自动驾驶仿真中的应用</h2>
+        <p>围绕“重建的道路何时可以用于策略评估”组织技术课程，设计 150 分钟主讲与 30 分钟问答。课件从逐场景与前馈式高斯重建讲起，再沿资产、物理与交通行为、渲染与传感器、评估闭环四个模块说明接口。</p>
+        <p>用逐级验收的案例解释不同仿真能力。先复现原始轨迹并检查相机稳定性，再修改场景对象并核对干预结果，最后比较参与者对自车动作的响应及不同策略的结果。课程材料包含主讲内容、讲者备注和专题问答。</p>
+      </section>
+      <section id="open-source" class="case-study">
+        <p class="eyebrow">GitHub · 代码与资料</p>
+        <h2>公开项目与工具</h2>
+        <ul>
+          <li><strong>Atlas 文件工作台。</strong>Windows 中文文件管理器，提供独立标签页、后台传输队列、复制后 SHA-256 核验与磁盘空间下钻。 <a href="https://github.com/WendellZ524/Atlas">代码与便携版 ↗</a></li>
+          <li><strong>Awesome LeRobot。</strong>按首发年份整理具身智能数据集，标记原始来源与 LeRobot 格式发布，记录容量、时长的计算口径和待核实的转换。 <a href="https://github.com/WendellZ524/awesome-lerobot">数据集目录 ↗</a></li>
+          <li><strong>Kinect 实时目标检测。</strong>公开检测模块使用 Kinect v2、PyKinect2 和 PyTorch YOLOv3，仓库提供硬件配置和演示视频。 <a href="https://github.com/WendellZ524/Reltime-3D-Ojbect-Detetor">检测代码与演示 ↗</a></li>
+          <li><strong>澳大利亚机场数据可视化。</strong>InfoVis 汇集机场使用情况的可视化材料。 <a href="https://github.com/WendellZ524/InfoVis">查看 InfoVis ↗</a></li>
+          <li><strong>云端社交数据采集。</strong>CCCA2 保存 Twitter 数据采集、Python 服务及 Ansible 部署相关代码。 <a href="https://github.com/WendellZ524/CCCA2">查看 CCCA2 ↗</a></li>
+        </ul>
+        <h3>阅读与课程笔记</h3>
+        <p><a href="https://github.com/WendellZ524/3D-detection">三维检测</a>、<a href="https://github.com/WendellZ524/PaperWriting">论文写作</a>、<a href="https://github.com/WendellZ524/Watermelon">机器学习笔记</a>、<a href="https://github.com/WendellZ524/Attentions2Transformer">Attention 与 Transformer</a>、<a href="https://github.com/WendellZ524/hhxJAVAFinal">Java 课程资料</a></p>
+        <p><a href="https://github.com/WendellZ524?tab=repositories">浏览 GitHub 全部仓库 ↗</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="wrap foot"><a href="index.html">← 返回首页</a><a href="#main">返回项目索引 ↑</a><a href="resume.html">阅读岗位简历 ↗</a></footer>
+</body>
+</html>
