@@ -13,8 +13,14 @@ wendellz524@gmail.com · (+86) 15392924328
 
 ## Work Experience
 
+### Bosch (China) Investment Ltd. — Robotics Center (BROC)
+`July 1, 2026 – Present`
+
+- Designed field mappings and round-trip checks between MCAP and LeRobot v3 for first-person hand observations, preserving episode boundaries and coordinate conventions.
+- Built a Python and Rerun prototype to compare FAH and EgoHand predictions against 3D ground truth on a 300-frame EgoDex sequence, with synchronized video, skeletons and wrist-error traces.
+
 ### Bosch Innovation and Software Development (Wuxi) Co. — Video Perception Engineer
-`2024.9 – Present`
+`2024.9 – 2026.6`
 
 **Closed-Loop Simulation & Reinforcement Learning**
 - **3DGS × VLA Co-Simulation**: Designed a co-simulation pipeline coupling Simlingo (VLA model) with 3DGS-rendered environments, enabling photorealistic visual feedback for embodied-AI closed-loop training.

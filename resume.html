@@ -70,12 +70,19 @@
         <a href="https://github.com/WendellZ524">github.com/WendellZ524</a>
         <a href="https://wendellz524.github.io/Resume/">wendellz524.github.io/Resume/</a>
       </address>
-      <p class="summary">在博世开发面向感知训练与闭环评测的仿真系统。将实采道路重建为可编辑的 3DGS 场景，在 UE5 / CARLA 中复现自动紧急制动（AEB）工况，并用生成模型补充稀缺样本。另有 Isaac Sim / ROS 2 仿真原型与机器人手部重建评测经验。</p>
+      <p class="summary">现于博世机器人中心从事机器人训练数据与手部重建评测。此前在博世无锡将实采道路重建为可编辑的 3DGS 场景，在 UE5 / CARLA 中复现自动紧急制动（AEB）工况，并用生成模型补充稀缺样本。</p>
     </header>
     <section aria-labelledby="experience">
       <h2 id="experience">工作经历</h2>
       <article>
-        <div class="position"><h3>博世创新与软件开发（无锡）｜视频感知工程师</h3><span class="date">2024.09 – 至今</span></div>
+        <div class="position"><h3>博世（中国）投资有限公司｜机器人中心（BROC）</h3><span class="date"><time datetime="2026-07-01">2026.07</time> – 至今</span></div>
+        <ul>
+          <li><strong>机器人训练数据。</strong>设计第一人称双手观测的 MCAP 与 LeRobot v3 字段映射，用跨格式往返用例检查片段边界、关节坐标和时间对齐。</li>
+          <li><strong>手部重建评测。</strong>用 Python / Rerun 对齐 EgoDex 的 300 帧视频、FAH 与 EgoHand 预测及三维真值。联动回放腕点误差与原始画面，用合成样例验证缺帧处理及重投影误差。</li>
+        </ul>
+      </article>
+      <article>
+        <div class="position"><h3>博世创新与软件开发（无锡）｜视频感知工程师</h3><span class="date">2024.09 – 2026.06</span></div>
         <ul>
           <li><strong>三维重建与闭环仿真。</strong>将试验场 3DGS 重建结果对齐 UE5 坐标系，改造 CARLA 仿真引擎以重复执行 AEB 轨迹。设计 Simlingo 视觉语言动作模型与 3DGS 渲染器的联合仿真流程，以 Ray 调度多节点 Carla-RL 策略训练实验。</li>
           <li><strong>Real-Sim-Real 数据生成。</strong>按试验场轨迹生成约 1,000 段 AEB 仿真数据。以场地租金和日采集量估算，单段采集成本较实车方案降低逾 99%。截至 2025 年 10 月，所在团队累计向多个量产项目交付约 20 万帧合成数据。</li>
@@ -96,11 +103,10 @@
       </article>
     </section>
     <section aria-labelledby="projects">
-      <h2 id="projects">机器人仿真与评测项目</h2>
+      <h2 id="projects">机器人仿真项目</h2>
       <ul>
         <li><strong>Isaac Sim 打印仿真原型。</strong>实现沉积单元的创建和位姿更新测试，设计喷嘴位姿接口。通过 ROS 2 以 20 Hz 回放 G-code，沿订阅执行器、位姿队列与仿真帧循环排查场景更新。</li>
-        <li><strong>BROC 手部重建评测。</strong>用 Python / Rerun 对齐 EgoDex 一段 300 帧视频、FAH 与 EgoHand 双模型输出及三维真值。同步回放二维投影、三维骨架和腕点误差，用合成样例验证漏检分母、连续帧位移和重投影误差。</li>
-      </ul>
+     </ul>
     </section>
     <section aria-labelledby="education">
       <h2 id="education">教育背景</h2>
