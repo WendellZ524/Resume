@@ -17,9 +17,11 @@ wendellz524@gmail.com · (+86) 15392924328
 ### Bosch (China) Investment Ltd. — Robotics Center (BROC)
 `July 1, 2026 – Present`
 
-- Started contributing to the robotics center project in November 2025 while based at Bosch Wuxi. Transferred internally to BROC on July 1, 2026. By late 2026, my focus had shifted from driving simulation to embodied AI, particularly robot training data and hand reconstruction evaluation.
-- **Data lead for embodied AI**: Own the training data lifecycle, from setting collection and quality criteria across devices to developing the data platform. Oversee ingestion, quality checks and delivery, and work with the training team to ensure accepted samples are loaded into model training.
-- Built a Python and Rerun prototype to compare FAH and EgoHand predictions against 3D ground truth on a 300-frame EgoDex sequence, with synchronized video, skeletons and wrist-error traces.
+Started contributing to BROC in November 2025 while based at Bosch Wuxi. Transferred internally on July 1, 2026.
+
+- **Data lead for embodied AI**: Defined which scenarios to collect and how to capture them across egocentric (Ego), UMI and robot teleoperation workflows. Participated in all three and contributed to selected hardware design work alongside collection software design.
+- **Cloud data platform and delivery**: Developed the data platform, managed cloud ingestion and processing under company security standards, and defined data formats, compression and storage. Developed annotation and quality-control tools and workflows for delivering training-ready samples.
+- **Training and cost**: Owned training-side data storage, training workflows and acceleration, balancing cloud expenditure against training efficiency. Followed accepted samples through to their use in model training.
 
 ### Bosch Innovation and Software Development (Wuxi) Co. — Video Perception Engineer
 `2024.9 – 2026.6`
